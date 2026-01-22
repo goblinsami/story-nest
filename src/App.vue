@@ -3,34 +3,34 @@
     <div class="header d-flex items-center">
       <h1>Story Nest </h1>
       <small>v 1.2</small>
-      <h5><strong>{{ store.story.title }}</strong></h5>
+      <h5><strong>{{ STORY.title }}</strong></h5>
     </div>
     <Navbar />
   </div>
 
   <article class="chartContainer" style="display: flex; width: 100%">
     <div ref="editorRef" class="app-text-editor-container expand" :style="{ width: editorWidth + 'px' }"
-      v-if="!store.textEditorIsDettached && store.textEditorPosition === positions.LEFT">
+      v-if="!SETTINGS.textEditorIsDettached && SETTINGS.textEditorPosition === positions.LEFT">
       <TextEditor/>
     </div>
 
-    <DragModal class="drag-modal" v-bind="store.dragModalSettings" v-if="store.textEditorIsDettached">
+    <DragModal class="drag-modal" v-bind="SETTINGS.dragModalSettings" v-if="SETTINGS.textEditorIsDettached">
       <TextEditor/>
     </DragModal>
 
     <!-- Resizer entre ambos -->
     <div class="resizer" @mousedown="startResize"
-      v-if="!store.textEditorIsDettached && store.textEditorPosition === positions.LEFT"></div>
+      v-if="!SETTINGS.textEditorIsDettached && SETTINGS.textEditorPosition === positions.LEFT"></div>
 
-    <div v-if="store.storyIsSet" class="app-chart-container" :class="{ expand: store.showPlotChart }"
+    <div v-if="STORY.storyIsSet" class="app-chart-container" :class="{ expand: SETTINGS.showPlotChart }"
       :style="{ width: `calc(100% - ${editorWidth}px - 6px)` }">
       <LineChart />
     </div>
     <div class="resizer" @mousedown="startResize"
-      v-if="!store.textEditorIsDettached && store.textEditorPosition === positions.RIGHT"></div>
+      v-if="!SETTINGS.textEditorIsDettached && SETTINGS.textEditorPosition === positions.RIGHT"></div>
 
     <div ref="editorRef" class="app-text-editor-container expand" :style="{ width: editorWidth + 'px' }"
-      v-if="store.textEditorPosition === positions.RIGHT">
+      v-if="SETTINGS.textEditorPosition === positions.RIGHT">
 
       <TextEditor/>
 
@@ -38,7 +38,7 @@
 
 
   </article>
-  <Debugger v-if="store.showDebugger" />
+  <Debugger v-if="SETTINGS.showDebugger" />
 
 
 </template>
@@ -51,6 +51,7 @@ import jsonStory from "./constants/story.json";
 import TextEditor from "./components/TextEditor.vue";
 import LineChart from "./components/LineChart.vue";
 import { useSettingsStore } from "./stores/settings";
+import  { useStoryStore } from "./stores/story";
 import CollapseButtons from "./components/CollapseButtons.vue";
 import Navbar from "./components/Navbar.vue";
 import Carousel from "./components/Carousel.vue";
@@ -64,7 +65,8 @@ import { positionsConstants } from "./constants/positions";
 const positions = computed(() => {
   return positionsConstants();
 });
-const store = useSettingsStore();
+const SETTINGS = useSettingsStore();
+const STORY = useStoryStore();
 const showEditor = ref(false);
 const show = ref(false);
 const dragModalSettings2 = ref({
@@ -80,7 +82,7 @@ const editorRef = ref(null)
 const isResizing = ref(false)
 let editorWidth = computed(() => {
 
-  return store.editorWidth
+  return SETTINGS.editorWidth
 });
 
 
@@ -88,18 +90,18 @@ let editorWidth = computed(() => {
 
 const startResize = (e) => {
   isResizing.value = true
-  console.log('START RESIZE', store.textEditorPosition)
+  console.log('START RESIZE', SETTINGS.textEditorPosition)
   document.addEventListener('mousemove', resize)
   document.addEventListener('mouseup', stopResize)
 }
 const resize = (e) => {
   if (!isResizing.value) return;
 
-  if (store.textEditorPosition === positions.value.LEFT) {
-    store.editorWidth = e.clientX;
-  } else if (store.textEditorPosition === positions.value.RIGHT) {
+  if (SETTINGS.textEditorPosition === positions.value.LEFT) {
+    SETTINGS.editorWidth = e.clientX;
+  } else if (SETTINGS.textEditorPosition === positions.value.RIGHT) {
     const totalWidth = window.innerWidth;
-    store.editorWidth = totalWidth - e.clientX;
+    SETTINGS.editorWidth = totalWidth - e.clientX;
   }
 };
 
@@ -111,15 +113,15 @@ const stopResize = () => {
 
 const init = async () => {
   console.log('INIT')
-  await store.toggleDarkMode();
-  await store.loadStory(jsonStory);
-  await store.addNumeration();
-  await store.addColorToActs();
-  await store.expandAllActs();
-  await store.checkCharactersInScene();
-  await store.toggleShowCarousel();
-  store.storyIsSet = true;
-  store.triggerChange2()
+ // await SETTINGS.toggleDarkMode();
+  await STORY.loadStory(jsonStory);
+  await STORY.addNumeration?.();
+  await STORY.addColorToActs?.();
+  await STORY.expandAllActs?.();
+  await STORY.checkCharactersInScene?.();
+  await STORY.toggleShowCarousel?.();
+  STORY.storyIsSet = true;
+  STORY.triggerChange2?.();
 
 };
 

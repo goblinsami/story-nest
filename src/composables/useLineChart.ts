@@ -86,7 +86,6 @@ export function useLineChart(data, options, key, lineChart) {
     const annotations = options.value.plugins.annotation.annotations;
 
     const segmentEntries = Object.fromEntries(segments.map(s => [s.id, s]));
-    debugger
     const labelEntries = Object.fromEntries(labels.map(l => [l.id, l]));
 
 

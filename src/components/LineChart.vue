@@ -20,7 +20,7 @@ import { ref, onMounted, reactive, watch, computed, nextTick } from "vue";
 import { Line, Pie } from "vue-chartjs";
 import annotationPlugin from "chartjs-plugin-annotation";
 import zoomPlugin from "chartjs-plugin-zoom";
-import { useSettingsStore } from "../stores/settings";
+import { useStoryStore } from "../stores/story";
 import LineChartSettings from "./LineChartSettings.vue";
 import ChartTooltip from "./Tooltip.vue";
 
@@ -53,7 +53,7 @@ ChartJS.register(
   ArcElement
 );
 
-const store = useSettingsStore();
+const STORY = useStoryStore();
 const canvas = ref(null);
 const lineChart = ref(null);
 const scenes = ref(null);
@@ -166,7 +166,7 @@ function sanitizeStory(story) {
 }
 let previousSanitized = null;
 watch(
-  () => store.story,
+  () => STORY.story,
   (newStory) => {
     const currentSanitized = sanitizeStory(newStory);
 
@@ -246,14 +246,13 @@ function getStoryStructureSnapshot(story) {
 function hasStructureChanged(newStory, previousStructure) {
   const newStructure = getStoryStructureSnapshot(newStory);
   const changed = JSON.stringify(newStructure) !== JSON.stringify(previousStructure);
-  debugger
   return { changed, newStructure };
 }
 
 
-let previousStructure = getStoryStructureSnapshot(store.story);
-let previousSceneTitles = getSceneTitlesSnapshot(store.story);
-let previousActTitles = getActTitlesSnapshot(store.story);
+  let previousStructure = getStoryStructureSnapshot(STORY.story);
+  let previousSceneTitles = getSceneTitlesSnapshot(STORY.story);
+  let previousActTitles = getActTitlesSnapshot(STORY.story);
 
 watch(
   () => store.selectedSegmentIndex,
@@ -271,9 +270,9 @@ watch(
 );
 
 watch(
-  () => store.story,
+  () => STORY.story,
   (newStory) => {
-    if (!data.value || !options.value || !store.storyIsSet) return;
+    if (!data.value || !options.value || !STORY.storyIsSet) return;
 
     const sceneCheck = hasSceneTitlesChanged(newStory, previousSceneTitles);
 

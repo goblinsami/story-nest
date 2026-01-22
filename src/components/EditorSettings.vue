@@ -6,13 +6,13 @@
       <textarea class="sub-title title" v-model="modelValue.description" />
     </div>
 
-    <button @click="store.addAct()" class="addAct">Añadir acto</button>
-    <button @click="store.addNumeration()" class="addAct">Numerar</button>
+    <button @click="STORY.addAct?.()" class="addAct">Añadir acto</button>
+    <button @click="STORY.addNumeration?.()" class="addAct">Numerar</button>
 
     <button @click="togglePlotEditor" class="addAct">Tramas</button>
     <button @click="toggleCharacterEditor" class="addAct">Personajes</button>
 
-    <button @click="store.deleteStory()" class="addAct">Borrar todo</button>
+    <button @click="STORY.deleteStory?.()" class="addAct">Borrar todo</button>
 
     <PlotCreator v-if="showPlotEditor" class="plot-creator" />
     <CharacterCreator v-if="showCharacterEditor" />
@@ -21,7 +21,7 @@
 
 <script setup>
 import { ref } from 'vue';
-import { useSettingsStore } from '../stores/settings';
+import { useStoryStore } from '../stores/story';
 import PlotCreator from './PlotCreator.vue';
 import CharacterCreator from './CharacterCreator.vue';
 
@@ -31,7 +31,7 @@ const props = defineProps({
 });
 const emit = defineEmits(['update:modelValue']);
 
-const store = useSettingsStore();
+const STORY = useStoryStore();
 const showPlotEditor = ref(false);
 const showCharacterEditor = ref(false);
 

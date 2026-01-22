@@ -1,0 +1,76 @@
+/* Minimal Dark Mode Theme */
+:root {
+  --bg-color: #18181b;
+  --card-bg: #232326;
+  --text-color: #e5e7eb;
+  --accent: #6366f1;
+  --border-color: #2d2d31;
+  --input-bg: #232326;
+  --input-border: #3b3b3f;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.card, .panel {
+  background: var(--card-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  box-shadow: none;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover, button:focus {
+  background: #4f46e5;
+}
+
+input, textarea, select {
+  background: var(--input-bg);
+  color: var(--text-color);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 8px;
+}
+
+/* Minimal spacing for sections */
+section, .section {
+  margin-bottom: 2rem;
+}
+
+/* Remove extra shadows and decorations */
+* {
+  box-shadow: none !important;
+  outline: none;
+}

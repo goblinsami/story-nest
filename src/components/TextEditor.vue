@@ -1,4 +1,5 @@
 <script setup>
+import { useStoryStore } from "../stores/story";
 import { useSettingsStore } from "../stores/settings";
 import { VueDraggableNext } from "vue-draggable-next";
 import { ref, watch, onMounted, computed } from "vue";
@@ -28,8 +29,9 @@ const props = defineProps({
     default: 'text-editor'
   },
 });
-const store = useSettingsStore();
-const { story } = store;
+const STORY = useStoryStore();
+const SETTINGS = useStoryStore();
+const { story } = STORY;
 const showEditorSettings = ref(false);
 const isCarousel = computed(() => props.mode === "carousel");
 
@@ -44,16 +46,16 @@ const expandAllActs = ref(true);
 
 const toggleShowEditorSettings = () => {
   /* showEditorSettings.value = !showEditorSettings.value; */
-  store.editorSettings.showSettings = !store.editorSettings.showSettings;
+  SETTINGS.editorSettings.showSettings = !SETTINGS.editorSettings.showSettings;
 };
 
 const createScene = (position, act) => {
-  store.addScene(position, act, newScene.value);
+  SETTINGS.addScene(position, act, newScene.value);
   newScene.value.title = "Añade nueva escena";
   newScene.value.description = "Nueva escena";
 };
 const createAct = (act) => {
-  store.addAct();
+  SETTINGS.addAct();
 };
 
 // Función que se ejecuta al empezar a arrastrar
@@ -65,7 +67,7 @@ const onStart = () => {
 const onEnd = () => {
   dragging.value = false;
   console.log(localData.value);
-  store.loadStory(localData.value);
+  STORY.loadStory(localData.value);
 };
 
 const handleShowPlotEditor = () => {
@@ -86,15 +88,15 @@ const handleToggleCollapseActs = () => {
 
   expandAllActs.value = !expandAllActs.value
   if (expandAllActs.value) {
-    store.expandAllActs();
+    STORY.expandAllActs();
   } else {
-    store.contractAllActs();
+    STORY.contractAllActs();
   }
 };
 onMounted(() => {
   // Cargar los datos locales al montar el componente
-  if (store.storyIsSet) {
-    localData.value = store.story;
+  if (STORY.storyIsSet) {
+    localData.value = STORY.story;
   }
 });
 const moveToLeft = () => {
@@ -106,9 +108,9 @@ const moveToRight = () => {
 };
 
 watch(
-  () => store.story, // Observa cambios en los actos de la historia
+  () => STORY.story, // Observa cambios en los actos de la historia
   () => {
-    localData.value = store.story;
+    localData.value = STORY.story;
   },
   { immediate: false },
   { deep: true } // Ejecutar inmediatamente si ya hay datos
@@ -116,7 +118,7 @@ watch(
 /*  watch(
   () => localData.value, // Observa cambios en localData
   (newData) => {
-    store.loadStory(newData); // Actualiza el store cada vez que hay un cambio
+    STORY.loadStory(newData); // Actualiza el store cada vez que hay un cambio
   },
   { deep: true } // Necesitas deep para observar objetos anidados
 );   */
@@ -159,7 +161,7 @@ const buttonAdjustText = computed(() => {
       <Button icon="material-symbols:delete-forever-outline" tooltip="Delete act"></Button> -->
 
 
-      <EditorSettings v-model="localData" :show="store.editorSettings.showSettings" />
+      <EditorSettings v-model="localData" :show="SETTINGS.editorSettings.showSettings" />
 
       <Draggable v-model="localData.acts" @start="onStart" @end="onEnd" group="acts" class="acts-container2">
 

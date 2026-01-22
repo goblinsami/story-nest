@@ -1,6 +1,7 @@
 //@ts-nocheck
 import { createApp } from 'vue'
 import './style.css'
+import './assets/styles/global.css'
 import App from './App.vue'
 import { createPinia } from 'pinia'
 import VueDraggableResizable from 'vue-draggable-resizable'
